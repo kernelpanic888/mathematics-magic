@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#030907" name="theme-color"/>
 <meta content="Магия Математики — интерактивный атлас математики и высшей математики. Каждая тема — отдельная самостоятельная страница." name="description"/>
-<title>Магия Математики — Атлас знаний</title>
+<title>Магия Математики — Черновик атласа</title>
 <style>
     :root {
       color-scheme: dark;
@@ -45,6 +45,7 @@
     .brand { display: flex; align-items: center; gap: 14px; }
     .brandmark { width: 44px; height: 44px; display: grid; place-items: center; color: var(--mint); border: 1px solid rgba(117,247,166,.38); background: radial-gradient(circle at center, rgba(62, 234, 119, .12), transparent 70%); clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); box-shadow: inset 0 0 16px rgba(30, 212, 103, .12); font: 26px Georgia, serif; }
     .brandtitle { font-size: 16px; letter-spacing: .045em; font-weight: 700; }
+    .draft-status { color: #ffcf87; font-weight: 700; }
     .brandsub { margin-top: 5px; font: 10px var(--mono); color: var(--quiet); letter-spacing: .15em; }
     .nav { display: flex; gap: 40px; align-items: center; font: 11px var(--mono); color: #a2b5a5; letter-spacing: .09em; }
     .nav a { transition: color .2s; }
@@ -408,7 +409,7 @@
 <header class="shell masthead">
 <a aria-label="Магия Математики, главная" class="brand" href="index.html">
 <span aria-hidden="true" class="brandmark">∑</span>
-<span><span class="brandtitle">Магия Математики</span><span class="brandsub">ИНТЕРАКТИВНЫЙ АТЛАС ЗНАНИЙ</span></span>
+<span><span class="brandtitle">Магия Математики</span><span class="brandsub"><strong class="draft-status">ЧЕРНОВИК</strong> · АТЛАС ЗНАНИЙ</span></span>
 </a>
 <nav aria-label="Главное меню" class="nav">
 <a href="#atlas">01 / КАРТА ЗНАНИЙ</a>
@@ -420,7 +421,7 @@
 <main>
 <section aria-labelledby="page-title" class="shell hero">
 <div class="intro">
-<div class="eyebrow">НАЧАЛО ПУТИ / ВЕРСИЯ 1.1.0</div>
+<div class="eyebrow">ЧЕРНОВИК / ВЕРСИЯ 1.1.0</div>
 <h1 id="page-title"><span>Магия</span><span class="highlight">Математики.</span></h1>
 <p class="subtitle">Не заучивать формулы.<br/>Видеть связи.</p>
 <p class="desc">Полный атлас основных направлений: от арифметики и логики до топологии, анализа и математической физики. Внутри каждого раздела — независимые HTML-уроки.</p>
@@ -510,7 +511,7 @@
 <section aria-labelledby="catalog-title" class="shell catalog" id="catalog">
 <div class="catalog-header">
 <div>
-<p class="section-kicker">[ АТЛАС / ВСЕ НАПРАВЛЕНИЯ ]</p>
+<p class="section-kicker">[ <strong class="draft-status">ЧЕРНОВИК АТЛАСА</strong> / ВСЕ НАПРАВЛЕНИЯ ]</p>
 <h2 class="section-head" id="catalog-title">Все основные разделы.<br/><em>Начни с любого.</em></h2>
 <p class="catalog-lead">Выбери раздел на 3D-карте или здесь. Внутри — самостоятельные уроки: все 15 разделов доступны для изучения. Изучай в своём темпе: зелёные узлы готовы к изучению, приглушённые показывают недостающие знания, золотые — пройденные. Прогресс можно экспортировать.</p>
 </div>
