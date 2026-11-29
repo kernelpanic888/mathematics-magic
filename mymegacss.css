@@ -345,3 +345,18 @@
        .atlas-static {padding-top:145px;}
        .atlas-static-node {font-size:9px;}
     }
+
+#learning-route{margin-block:0 2rem;padding:clamp(1rem,3vw,2rem);border:1px solid #315743;background:#091b12}
+#learning-route h2{margin:0 0 .9rem}
+#learning-route select{display:block;width:100%;min-width:0;margin-top:.35rem;padding:.55rem;color:#e3f6e9;background:#12291c;border:1px solid #638674;border-radius:4px;font:inherit}
+#learning-route a{color:#a2f2bd;text-decoration:underline}
+#learning-route li{margin:.45rem 0}
+#learning-route .route-done{color:#ffd36b}
+#learning-route .route-waiting{color:#bdc9c1}
+#route-result h3 { margin: 1.25rem 0 .65rem; }
+#learning-route .route-ready { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+#learning-route .route-ready li { min-width: 0; margin: 0; padding: .7rem; border: 1px solid #315743; border-radius: 5px; }
+#learning-route .route-action { display: flex; align-items: center; width: fit-content; min-height: 44px; max-width: 100%; padding: .55rem .75rem; color: #04200c; background: #a2f2bd; border-radius: 4px; font-weight: 700; overflow-wrap: anywhere; }
+#learning-route :is(a, select, summary):focus-visible { outline: 2px solid #8edfff; outline-offset: 3px; }
+#learning-route .route-ready p, #learning-route .route-progress { margin: .65rem 0; color: #bdc9c1; overflow-wrap: anywhere; }
+#learning-route .route-ready p { margin-bottom: 0; }

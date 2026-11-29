@@ -7,7 +7,7 @@
 <meta content="#030907" name="theme-color"/>
 <meta content="Магия Математики — интерактивный атлас математики и высшей математики. Каждая тема — отдельная самостоятельная страница." name="description"/>
 <title>Магия Математики — Черновик атласа</title>
-<link href="./mymegacss.css" rel="stylesheet"/>
+<link href="./mymegacss.css?v=route-1" rel="stylesheet"/>
 </head>
 <body>
 <svg aria-hidden="true" id="mm-icon-sprite" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
@@ -140,15 +140,6 @@
 <div aria-live="polite" class="sr-only" id="graph-live"></div>
 </div>
 <section aria-labelledby="route-title" id="learning-route" hidden>
-<style>
-#learning-route{margin-block:0 2rem;padding:clamp(1rem,3vw,2rem);border:1px solid #315743;background:#091b12}
-#learning-route h2{margin:0 0 .9rem}
-#learning-route select{display:block;width:100%;min-width:0;margin-top:.35rem;padding:.55rem;color:#e3f6e9;background:#12291c;border:1px solid #638674;border-radius:4px;font:inherit}
-#learning-route a{color:#a2f2bd;text-decoration:underline}
-#learning-route li{margin:.45rem 0}
-#learning-route .route-done{color:#ffd36b}
-#learning-route .route-waiting{color:#bdc9c1}
-</style>
 <h2 class="section-head" id="route-title">Маршрут обучения</h2>
 <label for="route-goal">Цель</label>
 <select id="route-goal">
@@ -579,6 +570,7 @@
       renderRoute();
     });
     function renderRoute(){
+      const stepsOpen=routeResult.querySelector("details")?.open;
       routeResult.replaceChildren();
       routeNodes=new Set();
       const goal=routeGoal.value;
@@ -599,23 +591,33 @@
         a.textContent=mmByHref[href].lesson.title;
         return a;
       }
-      const summary=document.createElement('p');
-      summary.textContent=`Пройдено ${ordered.filter(done).length} из ${ordered.length} уроков. Голубые кольца на 3D-карте показывают маршрут.`;
-      routeResult.append(summary);
       if(ready.length){
         const heading=document.createElement('h3');
-        heading.textContent=ready.length===1?'Следующий доступный урок':'Доступные ветки подготовки';
+        heading.textContent=ready.length===1?'Следующий доступный урок':'Выбери следующий урок';
         const list=document.createElement('ul');
+        list.className='route-ready';
         ready.forEach(href=>{
           const row=document.createElement('li');
-          row.append(link(href));
+          const action=link(href);
+          action.className='route-action';
+          const reason=document.createElement('p');
           const usedBy=ordered.filter(dest=>(mmPrerequisites[dest]||[]).includes(href)&&!done(dest));
-          if(usedBy.length)row.append(' · Нужен для: '+usedBy.map(dest=>mmByHref[dest].lesson.title).join(', '));
+          reason.textContent=href===goal?'Все предпосылки для цели пройдены.':
+            usedBy.length?'Подготовит к теме: '+usedBy.map(dest=>mmByHref[dest].lesson.title).join(', '):
+            'Этот урок входит в подготовку к выбранной цели.';
+          row.append(action,reason);
           list.append(row);
         });
         routeResult.append(heading,list);
       }
+      const completed=ordered.filter(done).length;
+      const summary=document.createElement('p');
+      summary.className='route-progress';
+      summary.textContent=completed===ordered.length?'Маршрут завершён.':
+        `Пройдено ${completed} из ${ordered.length} уроков.`;
+      routeResult.append(summary);
       const details=document.createElement('details');
+      details.open=Boolean(stepsOpen);
       const title=document.createElement('summary');
       title.textContent='Все шаги маршрута';
       const steps=document.createElement('ol');
@@ -631,6 +633,10 @@
       });
       details.append(title,steps);
       routeResult.append(details);
+      const legend=document.createElement('p');
+      legend.className='route-progress';
+      legend.textContent='Голубой контур на карте — маршрут. Золотая точка — пройденный урок.';
+      routeResult.append(legend);
     }
 
     function renderCatalog(){
