@@ -346,10 +346,10 @@
 <script>
     'use strict';
     const mmReadHref = href => href;
-    // АТЛАС. Каждый раздел содержит уроки. Один урок = один независимый HTML-файл.
-    // Чтобы опубликовать урок, измените строку "Название" на
-    // { title: 'Название', href: 'lessons/foundations/numbers.html' }.
-    // Никаких внешних библиотек или запросов к серверу.
+
+
+
+
 
     const mmSectorIcon={"functional":"orbit","foundations":"book-open","elementary":"variable","linear":"matrix","abstract":"hexagon","numbers":"hash","geometry":"geometry","topology":"network","analysis":"chart-line","diffeq":"wave","probability":"dice","statistics":"chart-bar","discrete":"grid","logic":"logic","applied":"settings"};
     const mmLessonIcons={"functional":["layers","matrix","arrow-right","activity","orbit","chart-line","layers","atom","integral","wave"],"foundations":["hash","sigma","list","radical","divide","venn","check-circle"],"elementary":["variable","sigma","equal","grid","chart-line","wave"],"linear":["arrow-right","matrix","sigma","grid","layers","orbit"],"abstract":["network","hexagon","circle","hexagon","git-branch","logic"],"numbers":["divide","hash","calculator","grid","equal","lock"],"geometry":["geometry","compass","chart-line","orbit","cube","integral"],"topology":["network","layers","git-branch","hexagon","network","git-branch","book-open"],"analysis":["infinity","chart-line","activity","integral","sigma","cube","orbit","layers","integral","wave"],"diffeq":["chart-line","wave","network","target","integral","orbit"],"probability":["dice","grid","dice","chart-line","chart-bar","sigma","wave"],"statistics":["chart-bar","layers","sigma","target","check-circle","chart-line"],"discrete":["grid","network","git-branch","logic","list","binary"],"logic":["logic","git-branch","variable","check-circle","book-open","network","network"],"applied":["calculator","radical","target","cube","settings","settings","atom","cube"]};
@@ -377,7 +377,7 @@
       {id:'logic',label:'Логика и основания',short:'ЛОГИКА',summary:'Логические выводы, аксиомы, доказательства и фундамент математических теорий.',lessons:[{title:"Высказывания",href:'lessons/logic/propositions.html'},{title:"Логические связки",href:'lessons/logic/connectives.html'},{title:"Логика предикатов",href:'lessons/logic/predicates.html'},{title:"Доказательства и контрпримеры",href:'lessons/logic/proofs.html'},{title:"Аксиомы и формальные системы",href:'lessons/logic/axioms.html'},{title:"Теория моделей",href:'lessons/logic/models.html'},{title:"Теория категорий",href:'lessons/logic/categories.html'}]},
       {id:'applied',label:'Прикладная математика',short:'ПРИКЛАДНАЯ',summary:'Численные методы, оптимизация, модели процессов и математический инструментарий науки.',lessons:[{title:"Численные методы",href:'lessons/applied/numerical-methods.html'},{title:"Вычисление корней",href:'lessons/applied/roots.html'},{title:"Оптимизация",href:'lessons/applied/optimization.html'},{title:"Математическое моделирование",href:'lessons/applied/modeling.html'},{title:"Исследование операций",href:'lessons/applied/operations-research.html'},{title:"Теория управления",href:'lessons/applied/control.html'},{title:"Математическая физика",href:'lessons/applied/mathematical-physics.html'},{title:"Тензорное исчисление",href:'lessons/applied/tensors.html'}]},
     ];
-    // Рёбра между разделами — взаимосвязи, не обязательные пререквизиты.
+
     const edges = [
       ['foundations','elementary'],['foundations','logic'],['foundations','numbers'],
       ['elementary','linear'],['elementary','analysis'],['elementary','geometry'],
@@ -392,29 +392,29 @@
       ['diffeq','applied']
     ];
 
-    // Значки в постоянных элементах интерфейса.
+
     [['.nav a[href="#atlas"]','network'],['.nav a[href="#catalog"]','folder'],['.nav a[href="#about"]','book-open'],['.primary','compass'],['.secondary','grid'],['.eyebrow','orbit'],['.graph-eyebrow strong','network'],['.detail-lessons-head span:first-child','book-open'],['.rule:nth-child(1) h3','book-open'],['.rule:nth-child(2) h3','network'],['.rule:nth-child(3) h3','check-circle']].forEach(([selector,icon])=>{
       const el=document.querySelector(selector);if(el)el.prepend(mmIcon(icon,'sm'));
     });
     const byId = Object.fromEntries(sectors.map(s=>[s.id,s]));
     const normalizeLesson = x => typeof x==='string'? {title:x,href:null}:x;
     const getLessons = s => s.lessons.map(normalizeLesson);
-    // Рекомендованный порядок — педагогический маршрут, а не ограничение доступа.
-    // При завершении раздела подсвечивается первая незавершённая ветвь этого списка.
+
+
     const learningPath=['foundations','elementary','geometry','logic','discrete','linear','analysis','functional','probability','statistics','numbers','abstract','topology','diffeq','applied'];
     const progressStorageKey='magic-math:lesson-progress:v1';
     let doneLessons={};
-    try { const saved=JSON.parse(localStorage.getItem(progressStorageKey)||'{}'); if(saved && typeof saved==='object' && !Array.isArray(saved)) doneLessons=saved; }catch(e){ /* Хранилище может быть запрещено в приватном режиме или при file:// */ }
-    // Уникальный ключ. Для будущих уроков можно добавить явный id, чтобы пережить переименование.
-    // Синхронизация отметок автономных HTML-уроков, в том числе в file://.
-    // Только опубликованные уроки принимаются как допустимые ключи.
+    try { const saved=JSON.parse(localStorage.getItem(progressStorageKey)||'{}'); if(saved && typeof saved==='object' && !Array.isArray(saved)) doneLessons=saved; }catch(e){   }
+
+
+
     const incoming=new URLSearchParams(location.search);
     const incomingKey=incoming.get('lesson-key');
     const incomingValue=incoming.get('lesson-progress');
     const allowedLessonKeys=new Set(sectors.flatMap(s=>getLessons(s).filter(l=>l.href).map(l=>`${s.id}::${l.id||l.title}`)));
 
-    // MM v1.1.2: перенос последовательных завершений между независимыми HTML.
-    // Список состоит только из номеров опубликованных уроков текущего учебного маршрута.
+
+
     const mmTrailIndex = learningPath.flatMap(id=>{
       const s=sectors.find(x=>x.id===id);
       return s ? getLessons(s).filter(l=>l.href).map(l=>`${s.id}::${l.id||l.title}`) : [];
@@ -440,7 +440,7 @@
     const countDone=sector=>getLessons(sector).filter(lesson=>isDone(sector,lesson)).length;
     const sectorComplete=sector=>sector.lessons.length>0 && countDone(sector)===sector.lessons.length;
 
-    // MMV1_UPGRADE / directed prerequisite graph, never a hard access restriction.
+
     const mmPrerequisites = {"lessons/foundations/numbers.html":[],"lessons/foundations/symbols.html":["lessons/foundations/numbers.html"],"lessons/foundations/order.html":["lessons/foundations/symbols.html"],"lessons/foundations/powers-roots.html":["lessons/foundations/order.html"],"lessons/foundations/fractions-ratios.html":["lessons/foundations/powers-roots.html"],"lessons/foundations/sets-relations.html":["lessons/foundations/fractions-ratios.html"],"lessons/foundations/proofs.html":["lessons/foundations/sets-relations.html"],"lessons/elementary/variables.html":["lessons/foundations/fractions-ratios.html"],"lessons/elementary/identities.html":["lessons/elementary/variables.html"],"lessons/elementary/equations.html":["lessons/elementary/identities.html"],"lessons/elementary/polynomials.html":["lessons/elementary/equations.html"],"lessons/elementary/functions.html":["lessons/elementary/polynomials.html"],"lessons/elementary/trigonometry.html":["lessons/elementary/functions.html"],"lessons/linear/vectors.html":["lessons/elementary/equations.html"],"lessons/linear/matrices.html":["lessons/linear/vectors.html"],"lessons/linear/systems.html":["lessons/linear/matrices.html"],"lessons/linear/determinants.html":["lessons/linear/systems.html"],"lessons/linear/vector-spaces.html":["lessons/linear/determinants.html"],"lessons/linear/eigen.html":["lessons/linear/vector-spaces.html"],"lessons/abstract/operations.html":["lessons/foundations/sets-relations.html"],"lessons/abstract/groups.html":["lessons/abstract/operations.html"],"lessons/abstract/rings.html":["lessons/abstract/groups.html"],"lessons/abstract/fields.html":["lessons/abstract/rings.html"],"lessons/abstract/homomorphisms.html":["lessons/abstract/fields.html"],"lessons/abstract/galois.html":["lessons/abstract/homomorphisms.html"],"lessons/numbers/divisibility.html":["lessons/foundations/numbers.html"],"lessons/numbers/primes.html":["lessons/numbers/divisibility.html"],"lessons/numbers/gcd.html":["lessons/numbers/primes.html"],"lessons/numbers/modular.html":["lessons/numbers/gcd.html"],"lessons/numbers/diophantine.html":["lessons/numbers/modular.html"],"lessons/numbers/cryptography.html":["lessons/numbers/diophantine.html"],"lessons/geometry/euclidean.html":["lessons/foundations/numbers.html"],"lessons/geometry/coordinates.html":["lessons/geometry/euclidean.html"],"lessons/geometry/analytic.html":["lessons/geometry/coordinates.html"],"lessons/geometry/transformations.html":["lessons/geometry/analytic.html"],"lessons/geometry/differential.html":["lessons/geometry/transformations.html"],"lessons/geometry/forms.html":["lessons/geometry/differential.html","lessons/analysis/multivariable.html"],"lessons/topology/spaces.html":["lessons/foundations/sets-relations.html"],"lessons/topology/open-closed.html":["lessons/topology/spaces.html"],"lessons/topology/continuity.html":["lessons/topology/open-closed.html"],"lessons/topology/compactness.html":["lessons/topology/continuity.html"],"lessons/topology/connectedness.html":["lessons/topology/compactness.html"],"lessons/topology/algebraic.html":["lessons/topology/connectedness.html"],"lessons/topology/de-rham.html":["lessons/topology/algebraic.html","lessons/geometry/forms.html","lessons/geometry/differential.html","lessons/analysis/multivariable.html"],"lessons/analysis/limits.html":["lessons/elementary/functions.html"],"lessons/analysis/continuity.html":["lessons/analysis/limits.html"],"lessons/analysis/derivatives.html":["lessons/analysis/continuity.html"],"lessons/analysis/integrals.html":["lessons/analysis/derivatives.html"],"lessons/analysis/series.html":["lessons/analysis/integrals.html"],"lessons/analysis/multivariable.html":["lessons/analysis/series.html"],"lessons/analysis/complex.html":["lessons/analysis/multivariable.html","lessons/analysis/derivatives.html"],"lessons/analysis/measure.html":["lessons/analysis/limits.html","lessons/foundations/sets-relations.html"],"lessons/analysis/lebesgue.html":["lessons/analysis/measure.html"],"lessons/analysis/fourier.html":["lessons/analysis/series.html","lessons/analysis/integrals.html"],"lessons/functional/normed-banach.html":["lessons/linear/vector-spaces.html","lessons/analysis/limits.html"],"lessons/functional/hilbert.html":["lessons/functional/normed-banach.html"],"lessons/functional/bounded-operators.html":["lessons/functional/hilbert.html"],"lessons/functional/unbounded.html":["lessons/functional/bounded-operators.html"],"lessons/functional/adjoint-selfadjoint.html":["lessons/functional/unbounded.html"],"lessons/functional/spectral.html":["lessons/functional/adjoint-selfadjoint.html","lessons/linear/eigen.html"],"lessons/functional/compact.html":["lessons/functional/spectral.html"],"lessons/functional/quantum.html":["lessons/functional/compact.html","lessons/functional/spectral.html"],"lessons/functional/lp.html":["lessons/analysis/lebesgue.html","lessons/functional/normed-banach.html"],"lessons/functional/distributions.html":["lessons/analysis/fourier.html","lessons/functional/hilbert.html"],"lessons/diffeq/velocity.html":["lessons/analysis/derivatives.html"],"lessons/diffeq/ode.html":["lessons/diffeq/velocity.html"],"lessons/diffeq/systems.html":["lessons/diffeq/ode.html"],"lessons/diffeq/stability.html":["lessons/diffeq/systems.html"],"lessons/diffeq/pde.html":["lessons/diffeq/stability.html","lessons/analysis/multivariable.html","lessons/analysis/fourier.html"],"lessons/diffeq/dynamical.html":["lessons/diffeq/pde.html"],"lessons/probability/events.html":["lessons/foundations/fractions-ratios.html"],"lessons/probability/counting.html":["lessons/probability/events.html"],"lessons/probability/conditional.html":["lessons/probability/counting.html"],"lessons/probability/random-variables.html":["lessons/probability/conditional.html"],"lessons/probability/distributions.html":["lessons/probability/random-variables.html"],"lessons/probability/expectation.html":["lessons/probability/distributions.html"],"lessons/probability/stochastic.html":["lessons/probability/expectation.html"],"lessons/statistics/descriptive.html":["lessons/probability/distributions.html"],"lessons/statistics/sampling.html":["lessons/statistics/descriptive.html"],"lessons/statistics/estimation.html":["lessons/statistics/sampling.html"],"lessons/statistics/confidence.html":["lessons/statistics/estimation.html"],"lessons/statistics/testing.html":["lessons/statistics/confidence.html"],"lessons/statistics/regression.html":["lessons/statistics/testing.html"],"lessons/discrete/combinatorics.html":["lessons/logic/connectives.html"],"lessons/discrete/graphs.html":["lessons/discrete/combinatorics.html"],"lessons/discrete/relations.html":["lessons/discrete/graphs.html"],"lessons/discrete/boolean.html":["lessons/discrete/relations.html"],"lessons/discrete/algorithms.html":["lessons/discrete/boolean.html"],"lessons/discrete/computability.html":["lessons/discrete/algorithms.html"],"lessons/logic/propositions.html":["lessons/foundations/symbols.html"],"lessons/logic/connectives.html":["lessons/logic/propositions.html"],"lessons/logic/predicates.html":["lessons/logic/connectives.html"],"lessons/logic/proofs.html":["lessons/logic/predicates.html"],"lessons/logic/axioms.html":["lessons/logic/proofs.html"],"lessons/logic/models.html":["lessons/logic/axioms.html"],"lessons/logic/categories.html":["lessons/logic/models.html","lessons/abstract/homomorphisms.html","lessons/discrete/graphs.html"],"lessons/applied/numerical-methods.html":["lessons/linear/matrices.html","lessons/analysis/derivatives.html"],"lessons/applied/roots.html":["lessons/applied/numerical-methods.html"],"lessons/applied/optimization.html":["lessons/applied/roots.html"],"lessons/applied/modeling.html":["lessons/applied/optimization.html"],"lessons/applied/operations-research.html":["lessons/applied/modeling.html"],"lessons/applied/control.html":["lessons/applied/operations-research.html"],"lessons/applied/mathematical-physics.html":["lessons/applied/control.html"],"lessons/applied/tensors.html":["lessons/applied/mathematical-physics.html"]};
     const mmByHref=Object.fromEntries(sectors.flatMap(sec=>getLessons(sec).map(l=>[l.href,{sec,lesson:l}])));
     function mmMissing(lesson){return (mmPrerequisites[lesson.href]||[]).filter(h=>{
@@ -464,11 +464,11 @@
       delete mmMastery[incomingKey];
       try{localStorage.setItem(mmMasteryKey,JSON.stringify(mmMastery));}catch(e){}
     }
-    // Verified mastery is distinct from a manual completion tick.
+
     function mmMastered(sec,lesson){return mmMastery[lessonKey(sec,lesson)]===true;}
     const nextRecommended=()=>{const pending=learningPath.filter(id=>!sectorComplete(byId[id]));return pending.find(id=>mmSectionReady(byId[id]))||pending[0]||null;};
     let recommended=nextRecommended();
-    function saveProgress(){try{localStorage.setItem(progressStorageKey,JSON.stringify(doneLessons));}catch(e){ /* Отметки доступны в текущей сессии */ }}
+    function saveProgress(){try{localStorage.setItem(progressStorageKey,JSON.stringify(doneLessons));}catch(e){   }}
     function toggleLesson(sectorId,lesson){
       const s=byId[sectorId];const key=lessonKey(s,lesson);
       if(doneLessons[key]){delete doneLessons[key];delete mmMastery[key];try{localStorage.setItem(mmMasteryKey,JSON.stringify(mmMastery));}catch(e){}}else doneLessons[key]=true;
@@ -531,7 +531,7 @@
         check.title=checked?'Снять отметку':'Отметить пройденным';check.replaceChildren(mmIcon(checked?'check':'circle','sm'));
         check.addEventListener('click',()=>toggleLesson(s.id,lesson));
         const name=document.createElement(lesson.href?'a':'span');name.className='lesson-name';name.append(mmIcon(mmLessonIcon(s,i)),document.createTextNode(`${String(i+1).padStart(2,'0')} / ${lesson.title}`));
-        if(lesson.href){ name.href=mmReadHref(lesson.href); name.title='Открыть самостоятельный HTML-урок'; } // Прямая ссылка на независимый HTML
+        if(lesson.href){ name.href=mmReadHref(lesson.href); name.title='Открыть самостоятельный HTML-урок'; }
         const tag=document.createElement('span');tag.className='lesson-status';
         tag.textContent=checked?(mmMastered(s,lesson)?'★ ПРОВЕРЕНО':'✓ ПРОЙДЕНО'):available?'● ДОСТУПНО':'◇ ПОДГОТОВКА';
         tag.title=available?'Можно приступать':'Необходимые знания: '+mmMissing(lesson).map(h=>mmByHref[h]?.lesson.title).join(', ');
@@ -662,7 +662,7 @@
     document.getElementById('start-learning').addEventListener('click',()=>{if(recommended)chooseSector(recommended);});
 
 
-    // Offline progress backup: a JSON data file, nothing sent over the network.
+
     const mmDataStatus=document.getElementById('mm-data-status');
     document.getElementById('mm-export').addEventListener('click',()=>{
       const payload={format:'magic-math-progress',version:1,exportedAt:new Date().toISOString(),
@@ -694,7 +694,7 @@
 
     document.documentElement.classList.add("mm-catalog-ready");
 
-    // Canvas-атлас: 15 основных ветвей и спутники — отдельные уроки.
+
     const canvas=document.getElementById('knowledge-map');
     const ctx=canvas.getContext('2d',{alpha:true});
     const card=document.getElementById('node-card');
@@ -761,8 +761,8 @@
         for(const [a,b] of edges){const p=byProjected[a],q=byProjected[b],related=focus&&(a===focus||b===focus);line(p,q,related?'rgba(121,251,160,.5)':'rgba(62,168,101,.16)',related?1.3:.7);}
       }
       for(const p of projections){line(core,p,'rgba(43,180,81,.045)',.55);}
-      // Уроки — спутники разделов. Золотой цвет отражает реальный прогресс,
-      // даже если раздел сейчас не выбран. Все изменения читаются в каждом кадре.
+
+
       satelliteProjections=satellites.map(s=>({...s,...(flatMode?projectFlat(s.group,s.index):project(s.pos))}));
       if(routeNodes.size){
         const routePoints=new Map(satelliteProjections.filter(p=>routeNodes.has(p.lesson.href)).map(p=>[p.lesson.href,p]));
@@ -798,7 +798,7 @@
       ctx.beginPath();ctx.arc(core.x,core.y,11,0,Math.PI*2);ctx.fillStyle='#0e4928';ctx.strokeStyle='#9effb5';ctx.lineWidth=1.2;ctx.fill();ctx.stroke();
       ctx.fillStyle='#d2ffd8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='17px Georgia,serif';ctx.fillText('∑',core.x,core.y+1);
       const occupied=[];
-      // Labels are shown for all major sectors when space permits, with priority for the selected node.
+
       const ordered=[...projections].sort((a,b)=>a.z-b.z);
       for(const p of ordered){const chosen=p.id===focus,starter=p.start;
         const completed=sectorComplete(byId[p.id]),next=p.id===recommended,ready=mmSectionReady(byId[p.id]);
@@ -821,7 +821,7 @@
         ctx.fillStyle=completed?'#ffd36b':ready?(chosen?'#b8ffc9':next?'#aeff98':'#4ab27a'):'#4b6856';ctx.fill();
         ctx.strokeStyle=completed?'#fff0bd':ready?(chosen?'#ebfff1':'#9ee8b1'):'#64816d';ctx.lineWidth=1;ctx.stroke();
       }
-      // Avoid overlapping captions in projection; every section remains accessible in the catalog.
+
       const labels=[...projections].sort((a,b)=>(a.id===focus?-10:0)-(b.id===focus?-10:0)||b.z-a.z);
       for(const icon of Object.values(graphIconEls))icon.style.display='none';
       for(const p of labels){const important=p.id===focus||p.id===recommended||sectorComplete(byId[p.id]);
@@ -836,8 +836,8 @@
         const nodeIcon=graphIconEls[p.id];nodeIcon.style.display='block';nodeIcon.style.left=(box.x+12)+'px';nodeIcon.style.top=(ty+.5)+'px';nodeIcon.classList.toggle('is-done',completed);
         if(p.id===recommended||completed){ctx.fillStyle=completed?'#ffd36b':'#a2ffb5';ctx.font='10px ui-monospace,Menlo,monospace';ctx.fillText(completed?'✓':'✦',p.x+tw/2+9,ty);}
       }
-      // Золотые спутники рисуем поверх крупных узлов и подписей: даже при
-      // пересечении 3D-проекций отметка пройденного урока остаётся заметной.
+
+
       for(const p of satelliteProjections){
         if(!isDone(byId[p.group],p.lesson))continue;
         const radius=3.35*Math.max(.75,p.persp);
@@ -855,8 +855,8 @@
     }
     requestAnimationFrame(draw);
     function hit(x,y){
-      // Сначала проверяем малые точки уроков, затем крупные узлы разделов.
-      // На мобильных устройствах немного увеличиваем активную область.
+
+
       let best=null,nearest=w<500?11:9;
       for(const p of satelliteProjections){const d=Math.hypot(p.x-x,p.y-y);if(d<nearest){nearest=d;best={type:'lesson',point:p};}}
       if(best)return best;

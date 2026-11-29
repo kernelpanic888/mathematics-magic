@@ -156,7 +156,7 @@
       *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
     }
 
-    /* Разделы атласа и каталог уроков */
+
     .start-path { margin-top: 26px; padding-left: 16px; border-left: 2px solid rgba(137, 247, 172, .58); max-width: 445px; }
     .start-path span { display: block; font: 10px var(--mono); color: var(--mint); letter-spacing: .14em; margin-bottom: 8px; }
     .start-path p { font-size: 12px; line-height: 1.7; color: #a5b9a8; margin: 0; }
@@ -204,7 +204,7 @@
     @media(max-width:850px) { .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.sector-detail{grid-template-columns:1fr;}.detail-intro{border-right:0;border-bottom:1px solid rgba(129, 238, 163, .16)}.catalog-header{align-items:start;flex-direction:column;}.search-wrap{width:100%;max-width:430px;} }
     @media(max-width:520px) { .catalog{padding-top:46px}.catalog-grid{gap:7px}.sector{min-height:111px;padding:13px 12px}.sector h3{font-size:13px}.sector p{font-size:9px}.detail-intro,.detail-lessons{padding:22px 17px}.lesson-list{grid-template-columns:1fr}.start-path{margin-top:20px}.node-card{max-height:245px;overflow:auto;} }
 
-    /* Личный прогресс и рекомендованная траектория */
+
     .journey-progress { margin-top: 22px; max-width: 445px; }
     .journey-progress-top { display: flex; justify-content: space-between; gap: 16px; font: 10px var(--mono); letter-spacing: .10em; color: #9cbea5; }
     .journey-progress-top strong { font-weight: 500; color: #bcf9cb; }
@@ -232,7 +232,7 @@
     @media (max-width: 850px) { .journey-progress { max-width: 520px; } }
     @media (max-width: 520px) { .lesson { min-height: 55px; } .lesson-check { flex-basis: 30px; height: 30px; } }
 
-    /* MM / Единая библиотека тематических контурных значков (без внешних запросов). */
+
     .mm-icon{width:19px;height:19px;flex:none;display:inline-block;vertical-align:middle;color:#75f8a1;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
     .mm-icon.sm{width:15px;height:15px}.mm-icon.lg{width:25px;height:25px}.mm-icon.xl{width:34px;height:34px}
     .nav a,.primary,.secondary{display:inline-flex;align-items:center;gap:8px}
@@ -267,7 +267,7 @@
     @media(max-width:520px){.sector h3{gap:6px}.sector h3 .mm-icon{width:17px;height:17px}.detail-intro h3 .mm-icon{width:25px;height:25px}.lesson-name .mm-icon{width:15px;height:15px}}
       html { overflow-x: clip; }
 
-/* MMV1_UPGRADE · Атлас доступности знаний */
+
 .graph-legend .locked i{background:#42594b;box-shadow:none;border:1px solid #607f69}
 .graph-legend .ready i{background:#81ffac;box-shadow:0 0 11px #5bff87b0}
 .sector.is-locked{opacity:.72;border-color:#334c3c}.sector.is-locked:hover{opacity:1}
@@ -294,8 +294,8 @@
 .mm-key .done b{background:#ffd36b;box-shadow:0 0 8px #ffd36b80}
 @media(max-width:520px){.mm-data{gap:8px}.lesson .lesson-status{font-size:8px}.mm-access{padding:12px}}
 
-    /* v1.0.2: iPhone Quick Look/file preview progressive enhancement.
-       The static atlas remains visible when scripts are blocked or canvas fails. */
+
+
     .atlas-static {position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;z-index:1;padding:118px 22px 76px;background:radial-gradient(ellipse at 50% 48%,rgba(37,141,67,.12),transparent 65%);}
     .atlas-static::before {content:"";position:absolute;inset:72px 0 44px;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse at 50% 48%,transparent 0 45px,rgba(75,214,124,.07) 46px 47px,transparent 48px 91px);}
     .atlas-static-map {position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:center;flex:1;}

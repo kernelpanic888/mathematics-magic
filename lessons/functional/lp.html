@@ -7,7 +7,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:520px){.hero h1{overflow-wrap:anywhere;hyphens:auto}.cols>article,.block{min-width:0;overflow-wrap:anywhere}.top .shell,.navtop{flex-wrap:wrap}.top .shell span{overflow-wrap:anywhere}.brand{min-width:0;overflow-wrap:anywhere}.shell{width:calc(100% - 28px)}.formula{overflow-wrap:anywhere;white-space:pre-wrap}}
 
-/* MM v1.0.5: signs must be taught before they're used. Native HTML works without JS. */
+
 .notation-box{margin:18px 0 26px;border:1px solid #397250;border-left:3px solid #86ffab;border-radius:8px;background:#071d10;padding:0;color:#d8f2dd;max-width:100%;overflow:hidden}
 .notation-box summary{cursor:pointer;list-style:revert;padding:14px 18px;font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#afffc2;letter-spacing:.02em}
 .notation-box summary:hover{background:#123922}
@@ -23,7 +23,7 @@
 .notation-hint .notation-example{display:block;padding:9px 0;font-size:20px;color:#b6f8c2;overflow-wrap:anywhere}
 @media(max-width:600px){.notation-box dl{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}.notation-box summary{padding:12px 14px}.notation-box .notation-intro{padding:0 14px 10px}.notation-hint{padding:12px 14px}}
 </style><style id="mm-language-style">
-/* MM 1.1: mathematical language layer, all assets in this HTML */
+
 .mm-lang-link{display:inline-flex;align-items:center;gap:7px;border:1px solid #356a46;border-radius:6px;padding:9px 11px;text-decoration:none;color:#b9ffd0!important;font:600 12px/1.25 ui-monospace,Menlo,monospace;background:#0c2516}
 .mm-lang-link:hover,.mm-lang-link:focus-visible{background:#17462b;outline:1px solid #9bfab8}
 .mm-lexicon{border:1px solid #4c8c5c;background:linear-gradient(140deg,#0d2a19,#06160d);border-radius:9px;padding:16px 19px;margin:20px 0 29px;color:#d4efd8}
@@ -70,7 +70,7 @@
   if(rawTrail.length<=450 && /^\d{1,3}(?:\.\d{1,3})*$/.test(rawTrail)){
     rawTrail.split('.').forEach(t=>{const n=Number(t);if(Number.isInteger(n)&&n>=0&&n<104)trail.add(n);});
   }
-  // Если пользователь повторно открыл урок после цепочки переходов, его отметка остаётся.
+
   if(trail.has(myIndex)){
     try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if(saved&&typeof saved==='object'){saved[myKey]=true;localStorage.setItem(storeKey,JSON.stringify(saved));}}catch(e){}
   }
@@ -82,11 +82,11 @@
     else u.searchParams.delete('mm-trail');
     return u;
   }
-  // Используется стандартными кнопками завершения, чтобы сохранённые в цепочке
-  // уроки передавались атласу, даже если file:// не разделяет localStorage.
+
+
   window.MagiyaTrail={toAtlas:carry};
   document.addEventListener('DOMContentLoaded',()=>{
-    // Любой выход на главную или переход к другому уроку переносит уже сделанные отметки.
+
     if(trail.size){
       document.querySelectorAll('a[href]').forEach(a=>{
         try{
@@ -101,7 +101,7 @@
     const button=document.getElementById('mm-next-lesson');
     if(!button)return;
     button.addEventListener('click',()=>{
-      // В отличие от "снять отметку" новая кнопка всегда лишь добавляет отметку.
+
       try{
         const raw=JSON.parse(localStorage.getItem(storeKey)||'{}');
         const state=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
@@ -194,7 +194,7 @@ if(solved.size===qs.length){verified=true;try{const data=JSON.parse(localStorage
 updateMastery();}));});
 btn.addEventListener('click',()=>{const next=!done;done=next;try{const data=JSON.parse(localStorage.getItem(storageKey)||'{}');if(next)data[key]=true;else delete data[key];localStorage.setItem(storageKey,JSON.stringify(data));if(!next){const m=JSON.parse(localStorage.getItem(masteryKey)||'{}');delete m[key];localStorage.setItem(masteryKey,JSON.stringify(m));}}catch(e){}
 const u=new URL('../../index.html',location.href);u.searchParams.set('lesson-key',key);u.searchParams.set('lesson-progress',next?'done':'undo');if(next&&verified)u.searchParams.set('lesson-verified','1');window.MagiyaTrail?.toAtlas(u,next?'done':'undo');u.hash='catalog';location.href=u.href;});
-})();</script><script id="mm-language-script">/* MM 1.1: in-document tooltip, no network dependencies */
+})();</script><script id="mm-language-script">
 (()=>{'use strict';
  const scope=document.querySelector('main')||document.body;
  const marks=[...scope.querySelectorAll('.mm-sym[data-mm-sign]')];
