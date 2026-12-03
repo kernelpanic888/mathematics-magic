@@ -1,6 +1,8 @@
 #!/bin/bash
 # macOS / Bash 3.2+: batch upload of game images.
-set -euo pipefail
+# Bash 3.2 treats empty arrays as unset under nounset.
+# Keep errexit and pipefail; empty inboxes are normal.
+set -eo pipefail
 shopt -s nullglob nocaseglob
 INBOX="$HOME/Pictures/mathematics-magic"
 REPO="$HOME/.math-game-uploader"
