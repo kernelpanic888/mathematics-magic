@@ -40,11 +40,34 @@
 .altar-line .slot:disabled{opacity:.9;cursor:default}
 .altar-art.activated{box-shadow:0 0 20px #67e9a1}
 @media(max-width:650px){.altar-study{grid-template-columns:1fr}}
+
+.coordinate-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: minmax(38px, 1fr);
+  aspect-ratio: 1;
+  max-width: 380px;
+  margin: 1rem auto;
+  border: 1px solid var(--line);
+  background: #08130f;
+}
+.coordinate-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #28483a;
+  border-radius: 0;
+}
+.coordinate-axis { background: #172f24; }
+.coordinate-path { background: #244b36; }
+.coordinate-point { color: var(--gold); font-weight: bold; }
+.coordinate-choice { color: var(--green); border-color: #537f66; }
 </style></head><body>
 <header><strong>◇ Магия математики</strong><nav><a href="../index.html">Учебник</a><a href="./" aria-current="page">Игра</a><button id="mapBtn">Карта знаний</button><a href="../index.html#catalog">Прогресс</a></nav><span class="progress" id="global"></span></header>
-<main><div class="eyebrow">Point &amp; click · опытная версия 0.6</div><h1>Автостопом по математике</h1><p class="intro">Игра основана на материалах учебника <a href="../index.html">«Магия математики»</a>. Исследуйте пространства, находите математические артефакты и решайте загадки. Выполненный квест может быть засчитан как упражнение; выполнение всех проверок урока отмечает его пройденным в общем атласе. Прогресс хранится в этом браузере.</p>
+<main><div class="eyebrow">Point &amp; click · опытная версия 0.7</div><h1>Автостопом по математике</h1><p class="intro">Игра основана на материалах учебника <a href="../index.html">«Магия математики»</a>. Исследуйте пространства, находите математические артефакты и решайте загадки. Выполненный квест может быть засчитан как упражнение; выполнение всех проверок урока отмечает его пройденным в общем атласе. Прогресс хранится в этом браузере.</p>
 <div class="layout"><section><div class="scene" id="scene" aria-label="Исследуемое пространство"><img id="roomArt" src="room.webp" alt="Изумрудная палата геометрических тайн" hidden><div id="spots" hidden></div><div id="sceneTip" class="scene-tip" hidden></div><div id="artMissing"><p>Загрузите оригинальный фон комнаты.</p><label class="upload">Выбрать изображение <input id="artInput" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="tiny">Файл сохранится в вашем браузере.</p></div></div><div class="status" id="status" role="status" aria-live="polite">Осмотрите комнату.</div><div class="panel"><div class="eyebrow">Инвентарь · <span id="count"></span></div><div class="inventory" id="inventory"></div></div></section>
-<details class="room-details"><summary>Задания и прогресс урока</summary><aside class="panel"><div class="eyebrow">Пространство 01 · Геометрия</div><h2>Зал Пифагора</h2><p>Найдите пять фрагментов математической записи. Алтарь поможет восстановить ключ к порталу.</p><ul class="tasks"><li id="t1">Исследовать зал</li><li id="t2">Восстановить формулу</li><li id="t3">Открыть портал</li><li id="t4">Подтвердить урок</li></ul><progress id="questProgress" max="4" value="0"></progress><p id="questText" class="tiny"></p><h3>Связь с учебником</h3><a href="../lessons/geometry/euclidean.html">Евклидова геометрия ↗</a><p class="tiny">Сборка формулы засчитывается как одна из четырёх проверок. Остальные три можно выполнить здесь.</p><div class="actions"><button id="practiceBtn">Проверки урока</button><button id="hintBtn">Подсказка</button></div><button id="resetBtn">Начать комнату заново</button><p class="tiny">Сброс комнаты не удаляет прогресс учебника.</p></aside></details></div><footer>Прототип · Пространство 01 · Источник заданий: учебник «Магия математики». Следующие пространства пока в разработке.</footer></main>
+<details class="room-details"><summary>Задания и прогресс урока</summary><aside class="panel"><div class="eyebrow">Пространство 01 · Геометрия</div><h2>Зал Пифагора</h2><p>Найдите пять фрагментов математической записи. Алтарь поможет восстановить ключ к порталу.</p><ul class="tasks"><li id="t1">Исследовать зал</li><li id="t2">Восстановить формулу</li><li id="t3">Открыть портал</li><li id="t4">Подтвердить урок</li></ul><progress id="questProgress" max="4" value="0"></progress><p id="questText" class="tiny"></p><h3>Связь с учебником</h3><a href="../lessons/geometry/euclidean.html">Евклидова геометрия ↗</a><p class="tiny">Сборка формулы засчитывается как одна из четырёх проверок. Остальные три можно выполнить здесь.</p><div class="actions"><button id="practiceBtn">Проверки урока</button><button id="hintBtn">Подсказка</button></div><button id="resetBtn">Начать комнату заново</button><p class="tiny">Сброс комнаты не удаляет прогресс учебника.</p></aside></details></div><footer>Прототип · Пространство 01 · Источник заданий: учебник «Магия математики». Пространство 02 доступно через портал.</footer></main>
 <dialog id="modal"><button class="close" id="closeModal" aria-label="Закрыть">×</button><h2 id="modalTitle"></h2><div id="modalContent"></div></dialog><dialog id="graph"><div class="bar"><strong>Карта знаний · исходный 3D-атлас</strong><button id="closeGraph">Закрыть ×</button></div><iframe title="Интерактивная карта знаний" id="atlas"></iframe></dialog>
 <script>
 'use strict';
@@ -140,7 +163,111 @@ if(state.assembled)order=[...fragments];else order=order.filter(f=>state.found.i
 async function loadQuestions(){if(questions.length===4)return questions;if(!loading)loading=fetch('../lessons/geometry/euclidean.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{const doc=new DOMParser().parseFromString(t,'text/html');questions=[...doc.querySelectorAll('#quiz .question')].map(q=>({question:q.querySelector('h3')?.textContent?.trim()||q.querySelector('strong')?.textContent?.trim()||'',options:[...q.querySelectorAll('button')].map(b=>b.textContent.trim()),answer:Number(q.dataset.answer),explanation:q.dataset.explanation||''}));if(questions.length!==4||questions.some(q=>!q.options.length||!q.question))throw Error('Неверная структура заданий');return questions}).catch(e=>{loading=null;throw e});return loading}
 const fallback=[{question:'Какое описание относится к теме «Евклидова геометрия»?',options:['Координаты фиксируют положение точки относительно выбранной системы отсчёта.','Геометрическое преобразование переводит точки в новые точки.','Аналитическая геометрия переводит геометрические условия в уравнения.','Евклидова геометрия изучает фигуры плоскости и пространства с расстояниями и углами.'],answer:3},{question:'Какая математическая запись разбиралась в этом уроке?',options:['Rθ = [[cos θ, −sin θ],[sin θ, cos θ]]','(x−a)² + (y−b)² = r²','a² + b² = c²','‖(x,y)‖₂ = √(x² + y²)'],answer:2},{question:'Лаборатория «Периметр квадрата со стороной n»: каков результат при n = 3?',options:['14','12','13','11'],answer:1},{question:'Верно ли утверждение: «Теорема Пифагора в этом виде верна для любого треугольника независимо от углов.»?',options:['Верно','Неверно'],answer:1}];
 function practice(){const box=modal('Проверки урока');para(box,'Задания исходного урока «Евклидова геометрия». Формула проверяется на алтаре.');function render(){box.replaceChildren();para(box,'Задания исходного урока · '+state.solved.length+' / 4');for(const i of [0,1,2,3]){const q=fallback[i];const h=document.createElement('h3');h.textContent=(state.solved.includes(i)?'✓ ':'')+(i+1)+'. '+q.question;box.append(h);if(i===1){btn(box,'Перейти к алтарю',altar,state.assembled);continue}if(state.solved.includes(i)){para(box,'Ответ принят.','correct');continue}const answers=document.createElement('div');answers.className='choices';box.append(answers);const feedback=para(box,'');q.options.forEach((v,j)=>btn(answers,v,()=>{if(j===q.answer){mark(i);render()}else{feedback.textContent='Пока неверно. Попробуйте ещё раз.';feedback.className='warning'}}))}if(state.solved.length===4)para(box,'★ Все проверки завершены.','correct')}render()}
-function portal(){if(!state.assembled){say('Портал закрыт. Восстановите формулу на алтаре.');return}state.portal=true;persist();update();const box=modal('Портал открыт');para(box,'За границей виднеются новые пространства. Следующая комната пока не построена.');btn(box,'Проверки урока',practice);btn(box,'Открыть карту знаний',()=>{$('modal').close();map()})}
+
+const COORDINATES = 'magic-math:game:coordinates:v1';
+let coordinateElbow = null;
+const beacon = {x: 2, y: 2};
+const entrance = {x: -2, y: -1};
+const relayOptions = [
+  {x: -2, y: 2}, {x: 2, y: -1}, {x: 0, y: 1}, {x: 1, y: 0}
+];
+
+function coordinateHall() {
+  const box = modal('Зал координат');
+  const samePoint = (p, x, y) => p?.x === x && p?.y === y;
+  const format = ({x, y}) => '(' + x + ', ' + y + ')';
+  const saved = read(COORDINATES);
+
+  para(box, 'Чтобы настроить маяк, найди расстояние от входа A ' +
+    format(entrance) + ' до маяка B ' + format(beacon) +
+    '. Выбери ретранслятор ◇ так, чтобы один участок шёл по горизонтали, а другой по вертикали.');
+
+  const grid = document.createElement('div');
+  grid.className = 'coordinate-grid';
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'Координатная сетка. Ось x направлена вправо, ось y вверх.');
+  box.append(grid);
+
+  const feedback = document.createElement('p');
+  feedback.setAttribute('role', 'status');
+  const answers = document.createElement('div');
+  answers.className = 'actions';
+
+  function renderGrid() {
+    grid.replaceChildren();
+    for (let y = 3; y >= -3; y--) {
+      for (let x = -3; x <= 3; x++) {
+        const option = relayOptions.find(p => samePoint(p, x, y));
+        const point = samePoint(entrance, x, y) ? 'A' : samePoint(beacon, x, y) ? 'B' : '';
+        const label = format({x, y});
+        const cell = option ? btn(grid, '◇', () => selectRelay(option)) : document.createElement('span');
+        if (!option) grid.append(cell);
+        cell.classList.add('coordinate-cell');
+        cell.classList.toggle('coordinate-axis', x === 0 || y === 0);
+        if (option) {
+          cell.classList.add('coordinate-choice');
+          cell.setAttribute('aria-label', 'Ретранслятор ' + label);
+          cell.setAttribute('aria-pressed', String(samePoint(coordinateElbow, x, y)));
+        } else {
+          cell.textContent = point || (y === 0 ? String(x) : x === 0 ? String(y) : '');
+          cell.classList.toggle('coordinate-point', Boolean(point));
+        }
+        if (coordinateElbow) {
+          const horizontal = y === coordinateElbow.y && x >= entrance.x && x <= beacon.x;
+          const vertical = x === coordinateElbow.x && y >= entrance.y && y <= beacon.y;
+          cell.classList.toggle('coordinate-path', horizontal || vertical);
+        }
+      }
+    }
+  }
+
+  function selectRelay(option) {
+    if (!samePoint(option, entrance.x, beacon.y) && !samePoint(option, beacon.x, entrance.y)) {
+      feedback.textContent = 'От ' + format(option) + ' до A или B пришлось бы идти по диагонали. Попробуй другую точку.';
+      return;
+    }
+    coordinateElbow = option;
+    renderGrid();
+    grid.querySelector('[aria-pressed="true"]').focus();
+    renderAnswers();
+  }
+
+  function showSuccess() {
+    answers.replaceChildren();
+    feedback.textContent = 'Маяк настроен. Расстояние AB = √(4² + 3²) = 5.';
+  }
+
+  function renderAnswers() {
+    answers.replaceChildren();
+    if (saved.completed) {
+      showSuccess();
+      return;
+    }
+    if (!coordinateElbow) return;
+    feedback.textContent = 'По горизонтали 4 единицы, по вертикали 3. Чему равно расстояние по прямой от A до B?';
+    for (const distance of [4, 5, 7, 25]) {
+      btn(answers, String(distance), () => {
+        if (distance !== 5) {
+          feedback.textContent = 'Возведи длины обоих катетов в квадрат, сложи и извлеки корень.';
+          return;
+        }
+        saved.completed = true;
+        const persisted = write(COORDINATES, saved);
+        leave.focus();
+        showSuccess();
+        if (!persisted) feedback.textContent += ' Браузер не сохранил результат.';
+      });
+    }
+  }
+
+  box.append(feedback, answers);
+  const leave = btn(box, 'Вернуться в Зал Пифагора', () => $('modal').close());
+  renderGrid();
+  renderAnswers();
+  grid.querySelector('button').focus();
+}
+
+function portal(){if(!state.assembled){say('Портал закрыт. Восстановите формулу на алтаре.');return}state.portal=true;persist();update();const box=modal('Портал открыт');para(box,'За порталом виден координатный маяк.');btn(box,'Войти в Зал координат',coordinateHall);btn(box,'Проверки урока',practice);btn(box,'Открыть карту знаний',()=>{$('modal').close();map()})}
 function map(){const g=$('graph');if(!g.open){$('atlas').src='../index.html#atlas';g.showModal()}}
 function forge(){state.forge=true;persist();const box=modal('Затихшая кузня');para(box,'В углях ещё теплится огонь. На наковальне выгравирован знак Φ. Кто-то недавно был здесь.');para(box,'Кузня пока не принимает артефакты.','tiny')}
 const spots=[
