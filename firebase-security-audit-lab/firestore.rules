@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All role claims must be set by trusted server-side code, never by clients.
+    function signedIn() { return request.auth != null; }
+    function hasRole(role) {
+      return signedIn() && request.auth.token.role == role;
+    }
+    function isStaff() {
+      return hasRole('trainer') || hasRole('manager') ||
+             hasRole('coordinator') || hasRole('admin');
+    }
+
+    match /users/{userId} {
+      allow get, list: if signedIn() &&
+        (request.auth.uid == userId || hasRole('admin'));
+
+      // The 'role' field is deliberately immutable by users.
+      allow update: if signedIn() && request.auth.uid == userId &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'preferences']);
+      allow create, delete: if false;
+    }
+
+    match /results/{resultId} {
+      allow get, list: if signedIn() &&
+        (resource.data.uid == request.auth.uid || hasRole('admin'));
+      // A trusted server must write authoritative completion and scores.
+      allow create, update, delete: if false;
+    }
+
+    match /lessons/{lessonId} {
+      allow get, list: if signedIn() &&
+        (resource.data.status == 'published' || isStaff());
+
+      allow create: if hasRole('trainer') &&
+        request.resource.data.keys().hasOnly(['title','status','authorUid']) &&
+        request.resource.data.status == 'draft' &&
+        request.resource.data.authorUid == request.auth.uid;
+
+      allow update: if (hasRole('coordinator') || hasRole('admin')) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status']) &&
+        request.resource.data.status == 'published' &&
+        resource.data.status == 'draft';
+
+      allow delete: if false;
+    }
+
+    match /invites/{inviteId} {
+      allow get, list, create: if hasRole('admin');
+      allow update, delete: if false;
+    }
+
+    // Default deny for every other collection.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
