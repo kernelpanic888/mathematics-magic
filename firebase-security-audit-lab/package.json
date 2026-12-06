@@ -1,0 +1,18 @@
+{
+  "name": "firebase-security-audit-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Training laboratory for Firestore authorization claims and controlled mutations; not a client audit.",
+  "scripts": {
+    "test:policy": "node --test tests/policy.test.mjs",
+    "test:firestore": "firebase emulators:exec --project demo-firebase-security-audit --only firestore \"node --test tests/firestore.test.mjs\"",
+    "test:mutation": "firebase emulators:exec --project demo-firebase-security-audit --only firestore \"node scripts/mutation-check.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-tools": "15.38.1"
+  },
+  "engines": { "node": ">=22" }
+}
