@@ -1,0 +1,35 @@
+name: Firebase Security Audit Lab
+
+on:
+  push:
+    paths:
+      - "firebase-security-audit-lab/**"
+      - ".github/workflows/firebase-security-audit-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firebase-security-audit-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test reference authorization policy
+        run: npm run test:policy
+      - name: Test real Firestore Rules with emulator
+        run: npm run test:firestore
+      - name: Confirm privilege-escalation mutation is caught
+        run: npm run test:mutation
