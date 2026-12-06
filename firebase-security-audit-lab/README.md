@@ -1,6 +1,6 @@
 # Firebase Security Audit Lab (training demo)
 
-**Status: reference-policy implemented; Firestore emulator results pending.** This project is independent, contains **only synthetic data**, and does not include any client code.
+**Status (2026-12-06): GitHub Actions verified. 2/2 reference-model tests, 24/24 Firestore Emulator tests passed; deliberately weakened profile rule was detected by FB-SEC-001.** [View the actual CI run](https://github.com/kernelpanic888/mathematics-magic/actions/runs/47694327678). This project is independent, contains **only synthetic data**, and does not include any client code.
 
 Static visualizer: https://kernelpanic888.github.io/mathematics-magic/firebase-security-audit-lab/
 
@@ -24,7 +24,7 @@ npm run test:mutation
 The `demo-` Firebase project ID prevents accidentally accessing production services. Tests use `@firebase/rules-unit-testing` and run with Firestore Emulator on localhost:8080. No Firebase credentials are required.
 
 ## Important boundaries
-The GitHub Pages site runs a **JavaScript reference-policy simulation**. It does NOT run the Firebase emulator in the browser and does not assert an audit of The Plastics Clinic. The test scripts have not yet been executed against Firestore in the original build environment because npm registry resolution was unavailable. Running the three commands above on a network-enabled host is required before claiming emulator verification.
+The GitHub Pages site runs a **JavaScript reference-policy simulation**. It does NOT run the Firebase emulator in the browser and does not assert an audit of The Plastics Clinic. The restricted original build environment could not resolve the npm registry, so tests were executed in GitHub Actions instead: [full CI evidence](https://github.com/kernelpanic888/mathematics-magic/actions/runs/47694327678). Re-run locally to independently reproduce the results. This evidence covers synthetic test cases only.
 
 For the register and the explicit exclusions, see [docs/CLAIMS.md](docs/CLAIMS.md).
 
