@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07100c">
+  <meta name="description" content="Firebase Security Audit Lab: interactive authorization model, traceable security claims, Firestore Rules, emulator tests and mutation testing.">
+  <title>Firebase Security Audit Lab · Reproducible Authorization</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="https://github.com/kernelpanic888/mathematics-magic/tree/main/firebase-security-audit-lab" rel="noopener noreferrer" target="_blank"><span class="mark">Φ</span> SECURITY / ENGINEERING LAB</a>
+      <span class="version">FSAL · 0.1.0 / 2026</span>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow"><span class="pulse"></span> INDEPENDENT SECURITY ENGINEERING · DEMONSTRATION</p>
+        <h1>Firebase<br><em>Security Audit Lab<span class="dot">.</span></em></h1>
+        <p class="lead">Authorization is a claim. A denied operation is evidence. A passing test is not a proof of total security.</p>
+        <p class="sublead">A reproducible, synthetic research sandbox for five-role access control: policy modeling, Firestore Security Rules, emulator tests, and controlled fault injection.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#sandbox">Explore the model <span aria-hidden="true">↘</span></a>
+          <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/kernelpanic888/mathematics-magic/tree/main/firebase-security-audit-lab">View source ↗</a>
+        </div>
+      </section>
+
+      <section class="readout" aria-label="Verification status">
+        <div><small>01 / ROLE MODEL</small><strong>05<span class="tiny">roles</span></strong><p>Explicit client-side expectations</p></div>
+        <div><small>02 / SCENARIOS</small><strong>13<span class="tiny">operations</span></strong><p>Traceable access decisions</p></div>
+        <div><small>03 / EMULATOR</small><strong class="amber">PENDING</strong><p>Not executed in build environment</p></div>
+        <div><small>04 / DATA SCOPE</small><strong class="green">SYNTHETIC</strong><p>No customer data or credentials</p></div>
+      </section>
+
+      <section class="section" id="sandbox">
+        <div class="section-head">
+          <div><p class="eyebrow">01 / INTERACTIVE REFERENCE MODEL</p><h2>Authorization <em>workbench</em></h2></div>
+          <p>Choose an identity and an operation. The decision below is computed by a JavaScript <b>reference model</b>, not the Firebase backend.</p>
+        </div>
+        <div class="workbench">
+          <div class="controls">
+            <label class="control-label" id="roleLabel">SIMULATED IDENTITY</label>
+            <div class="role-list" id="roles" role="group" aria-labelledby="roleLabel"></div>
+            <label class="control-label" for="scenario">REQUEST / RESOURCE</label>
+            <select id="scenario"></select>
+            <label class="switch-row"><input type="checkbox" id="mutant"><span class="switch" aria-hidden="true"></span><span><b>Inject unsafe mutation</b><small>Remove the role field whitelist in the illustrative model</small></span></label>
+          </div>
+          <div class="result">
+            <div class="result-head"><span>POLICY EVALUATION</span><span id="claimRef">FB-SEC-001</span></div>
+            <div class="decision" id="decision" aria-live="polite">DENY</div>
+            <p id="decisionText">The operation is denied by the reference policy.</p>
+            <div class="execution">
+              <div><span>IDENTITY</span><strong id="actor">employee</strong></div>
+              <div><span>DOCUMENT PATH</span><code id="resource">users/{ownUid}</code></div>
+              <div><span>MODE</span><strong id="mode">REFERENCE POLICY</strong></div>
+            </div>
+            <p class="boundary"><span>!</span> This browser demo does not contact Firestore. Emulator findings require a separate local run.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="matrix">
+        <div class="section-head"><div><p class="eyebrow">02 / TRACEABILITY</p><h2>Role × <em>operation</em> matrix</h2></div><p>Select any cell to reproduce the decision in the workbench. A green check means expected allow, not independently verified Firebase behavior.</p></div>
+        <div class="matrix-scroll"><table><thead><tr><th>OPERATION / CLAIM</th><th>EMPLOYEE</th><th>TRAINER</th><th>MANAGER</th><th>COORDINATOR</th><th>ADMIN</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
+        <p class="legend"><span class="allow">●</span> Expected allow <span class="deny">●</span> Expected deny · Click a cell to inspect</p>
+      </section>
+
+      <section class="section" id="pipeline">
+        <div class="section-head"><div><p class="eyebrow">03 / ASSURANCE PIPELINE</p><h2>From claim to <em>evidence</em></h2></div><p>An explicit separation between policy assumptions, executed tests, and conclusions.</p></div>
+        <div class="pipeline">
+          <div><span>01</span><strong>CLAIM</strong><small>FB-SEC-001..010</small></div>
+          <div><span>02</span><strong>SPECIFICATION</strong><small>Five-role RBAC model</small></div>
+          <div><span>03</span><strong>RULES</strong><small>Firestore rule source</small></div>
+          <div><span>04</span><strong>EMULATOR</strong><small>Real engine / pending</small></div>
+          <div><span>05</span><strong>EVIDENCE</strong><small>Passing tests + mutations</small></div>
+          <div><span>06</span><strong>VERDICT</strong><small>Bounded, reviewable</small></div>
+        </div>
+      </section>
+
+      <section class="section" id="scope">
+        <div class="section-head"><div><p class="eyebrow">04 / CLAIM BOUNDARIES</p><h2>What this <em>doesn't prove</em></h2></div><p>Security work is defined as much by what remains open as by what passes.</p></div>
+        <div class="cards">
+          <article class="card"><span class="card-id">FB-AUTH-011 / NOT TESTED</span><h3>Invitation-only signup</h3><p>Creating an invite document is not the same as enforcing invitation-only registration in Firebase Authentication.</p></article>
+          <article class="card"><span class="card-id">FB-SERVER-012 / NOT TESTED</span><h3>Backend privilege boundaries</h3><p>Server SDKs and IAM can bypass Firestore client rules. Backend authorization needs its own review.</p></article>
+          <article class="card"><span class="card-id">FB-DEPLOY-013 / NOT TESTED</span><h3>Production configuration</h3><p>A local test does not establish that the matching rules, tokens, and deployment settings are active in production.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="reproduce">
+        <div class="section-head"><div><p class="eyebrow">05 / REPRODUCE</p><h2>Inspect the <em>actual rules</em></h2></div><p>Run the real Firestore emulator and a deliberate rules mutation on a development machine. No live Firebase project required.</p></div>
+        <pre class="terminal" aria-label="Local verification commands"><span class="comment"># Node.js 22+ / Java 21+ / npm registry access</span>
+npm install
+npm run test:policy
+npm run test:firestore
+npm run test:mutation</pre>
+        <div class="repo-links">
+          <a href="./firestore.rules">Firestore Rules ↗</a>
+          <a href="./tests/firestore.test.mjs">Emulator tests ↗</a>
+          <a href="./tests/policy.test.mjs">Model tests ↗</a>
+          <a href="./docs/CLAIMS.md">Claim register ↗</a>
+          <a href="./README.md">README ↗</a>
+        </div>
+      </section>
+      <section class="closing">
+        <div><p class="eyebrow">RESEARCH / ENGINEERING PORTFOLIO</p><h2>Security assertions deserve <em>reproducible evidence.</em></h2></div>
+        <p>Educational lab only. Not a penetration test, compliance certification, or audit of a client product. No real employee, clinical, or customer data were used.</p>
+      </section>
+    </main>
+    <footer><span>INDEPENDENT SRE &amp; AI RESEARCH ENGINEERING · 2026</span><span>FSAL-0.1 · A BOUNDED CLAIM IS A BETTER CLAIM</span></footer>
+  </div>
+</body>
+</html>
