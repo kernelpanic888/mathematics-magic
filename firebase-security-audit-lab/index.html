@@ -31,7 +31,7 @@
       <section class="readout" aria-label="Verification status">
         <div><small>01 / ROLE MODEL</small><strong>05<span class="tiny">roles</span></strong><p>Explicit client-side expectations</p></div>
         <div><small>02 / SCENARIOS</small><strong>13<span class="tiny">operations</span></strong><p>Traceable access decisions</p></div>
-        <div><small>03 / EMULATOR</small><strong class="amber">PENDING</strong><p>Not executed in build environment</p></div>
+        <div><small>03 / EMULATOR</small><strong class="green">PASS</strong><p>24 / 24 emulator tests passed in CI</p></div>
         <div><small>04 / DATA SCOPE</small><strong class="green">SYNTHETIC</strong><p>No customer data or credentials</p></div>
       </section>
 
@@ -69,13 +69,13 @@
       </section>
 
       <section class="section" id="pipeline">
-        <div class="section-head"><div><p class="eyebrow">03 / ASSURANCE PIPELINE</p><h2>From claim to <em>evidence</em></h2></div><p>An explicit separation between policy assumptions, executed tests, and conclusions.</p></div>
+        <div class="section-head"><div><p class="eyebrow">03 / ASSURANCE PIPELINE</p><h2>From claim to <em>evidence</em></h2></div><p>An explicit separation between policy assumptions, executed tests, and conclusions. <a style="color:var(--green);text-decoration:underline" href="https://github.com/kernelpanic888/mathematics-magic/actions/runs/47694327678" target="_blank" rel="noopener noreferrer">Verified: 2 model tests, 24 emulator tests, and privilege-escalation mutation detected ↗</a></p></div>
         <div class="pipeline">
           <div><span>01</span><strong>CLAIM</strong><small>FB-SEC-001..010</small></div>
           <div><span>02</span><strong>SPECIFICATION</strong><small>Five-role RBAC model</small></div>
           <div><span>03</span><strong>RULES</strong><small>Firestore rule source</small></div>
-          <div><span>04</span><strong>EMULATOR</strong><small>Real engine / pending</small></div>
-          <div><span>05</span><strong>EVIDENCE</strong><small>Passing tests + mutations</small></div>
+          <div><span>04</span><strong>EMULATOR</strong><small>Real engine / CI pass</small></div>
+          <div><span>05</span><strong>EVIDENCE</strong><small>24 pass; mutant detected</small></div>
           <div><span>06</span><strong>VERDICT</strong><small>Bounded, reviewable</small></div>
         </div>
       </section>
